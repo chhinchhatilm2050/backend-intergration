@@ -1,0 +1,14 @@
+import { getAllUsers, getUserById, createUser, updateUser, deleteUser } from '../controller/userController.js';
+import { Router } from 'express';
+import { verifyJWT } from '../middleware/validateJwt.js';
+import { authorize } from '../middleware/authorize.js';
+import passport from 'passport';
+const userRouter = Router();
+userRouter.use(passport.authenticate('jwt', {session: false}));
+// userRouter.use(verifyJWT);
+userRouter.get('/',authorize('admin'), getAllUsers);
+userRouter.get('/:id', getUserById);
+userRouter.post('/', createUser);
+userRouter.put('/:id', updateUser);
+userRouter.delete('/:id',authorize('admin'), deleteUser);
+export { userRouter };
